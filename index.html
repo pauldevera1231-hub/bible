@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Bible - Custom Book Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="book-container">
+        <div class="book-page">
+            <header class="book-header">
+                <div class="book-title">👑 Banal na Kasulatan</div>
+                <div class="book-controls">
+                    <button id="openThemeModal" title="Baguhin ang Disenyo">⚙️ I-customize</button>
+                    <button id="zoomOut" title="Liitan ang letra">A-</button>
+                    <button id="zoomIn" title="Lakihan ang letra">A+</button>
+                    <button id="fullScreenBtn" title="I-full screen">🔲</button>
+                </div>
+            </header>
+
+            <div class="search-section">
+                <div class="book-search-box">
+                    <input type="text" id="searchInput" placeholder="I-type ang aklat at bersikulo (Hal. Juan 3:16-17)...">
+                    <button id="searchBtn">Buksan ang Pahina</button>
+                </div>
+            </div>
+
+            <main class="book-content-area">
+                <div id="loading" style="display: none;">
+                    <div class="book-spinner"></div>
+                    <p style="font-style: italic; text-align: center;">Binubuklat ang pahina...</p>
+                </div>
+                <div id="bibleContent" class="book-text">
+                    <p class="welcome-text">Magsimula sa pamamagitan ng pag-type ng aklat at kabanata sa itaas upang buksan ang kasulatan.</p>
+                </div>
+            </main>
+        </div>
+
+        <aside class="bookmark-ribbon">
+            <h3>📌 Mga Palatandaan</h3>
+            <ul id="bookmarksList">
+                <li class="empty-msg">Walang nakalagay na palatandaan. I-click ang bersikulo para markahan.</li>
+            </ul>
+        </aside>
+    </div>
+
+    <div id="themeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>🎨 Custom Display Settings</h4>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Kulay ng Pahina (Background):</label>
+                    <input type="color" id="bgColorPicker" value="#fbf6ef">
+                </div>
+                <div class="setting-group">
+                    <label>Kulay ng Letra (Text):</label>
+                    <input type="color" id="textColorPicker" value="#2c251e">
+                </div>
+                <div class="setting-group">
+                    <label>Kulay ng Detalye (Accent/Verse No.):</label>
+                    <input type="color" id="accentColorPicker" value="#8c2f1e">
+                </div>
+                <div class="setting-group">
+                    <label>Estilo ng Font:</label>
+                    <select id="fontStyleSelect">
+                        <option value="'Georgia', serif">Georgia (Classic Book)</option>
+                        <option value="system-ui, sans-serif">Sans-Serif (Modern Clean)</option>
+                        <option value="'Courier New', monospace">Monospace (Typewriter)</option>
+                    </select>
+                </div>
+                <button id="resetThemeBtn">I-reset sa Default</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
